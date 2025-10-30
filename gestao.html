@@ -1,0 +1,136 @@
+<!-- frontend/gestao.html - VERSÃO COM TÍTULOS DENTRO DAS TABELAS -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <script src="auth.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão - Festa da Familia</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="gestao.css">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-left">
+            <button id="menu-toggle" class="menu-btn">☰</button>
+            <h1 class="page-title">Gestão</h1>
+        </div>
+        <div class="header-right">
+            <span id="welcome-message"></span>
+            <button id="btn-logout" class="btn">Sair</button>
+        </div>
+    </header>
+
+    <nav id="side-menu" class="side-menu">
+        <a href="#" id="menu-link-pdv">Ir para Vendas (PDV)</a>
+        <a href="#" id="menu-link-admin">Painel do Administrador</a>
+        <hr>
+        <a href="#" id="menu-link-perfil">Alterar Senha</a>
+    </nav>
+
+    <main class="container">
+        <div class="tabs">
+            <button class="tab-link active" data-tab="tab-produtos">Produtos</button>
+            <button class="tab-link" data-tab="tab-ingredientes">Ingredientes</button>
+            <button class="tab-link" data-tab="tab-receitas">Receitas</button>
+            <button class="tab-link" data-tab="tab-estoque">Controle de Estoque</button>
+        </div>
+
+        <div id="tab-produtos" class="tab-content active">
+            <div class="form-container"><div class="import-export-container"><h4>Importar / Exportar Produtos</h4><p style="font-size: 0.9em; color: var(--text-dark); margin-bottom: 10px;">Use esta função para popular ou atualizar a base de dados de produtos via planilha Excel (.xlsx).</p><div class="actions"><button class="btn" id="btn-export-produtos">Exportar Modelo</button><input type="file" id="import-produtos" class="import-input" accept=".xlsx, .xls"><label for="import-produtos" class="btn btn-primary">Importar Arquivo</label></div></div><h3>Editar Produto</h3><form id="form-produto"><input type="hidden" id="produto-id"><div class="form-group"><label for="produto-nome">Nome:</label><input type="text" id="produto-nome" required></div><div class="form-group"><label for="produto-preco">Preço Venda (R$):</label><input type="number" step="0.01" id="produto-preco" required></div><div class="form-group"><label for="produto-estoque-inicial">Estoque Inicial:</label><input type="number" id="produto-estoque-inicial" required></div><div class="form-group"><label for="produto-estoque">Estoque Atual:</label><input type="number" id="produto-estoque" required readonly style="background-color: #333; cursor: not-allowed;"></div><div class="form-actions"><button type="submit" class="btn btn-primary">Salvar</button><button type="button" id="btn-limpar-produto" class="btn">Limpar</button><button type="button" id="btn-excluir-produto" class="btn btn-danger">Excluir</button></div></form></div>
+            <div class="table-container">
+                <table>
+                    <caption>Produtos Cadastrados</caption>
+                    <thead><tr><th>ID</th><th>Nome</th><th>Preço</th><th>Est. Inicial</th><th>Est. Atual</th><th>Custo</th></tr></thead>
+                    <tbody id="tabela-produtos-body"><tr><td colspan="6">Carregando...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+        <div id="tab-ingredientes" class="tab-content">
+            <div class="form-container"><div class="import-export-container"><h4>Importar / Exportar Ingredientes</h4><p style="font-size: 0.9em; color: var(--text-dark); margin-bottom: 10px;">Use esta função para popular ou atualizar a base de dados de ingredientes.</p><div class="actions"><button class="btn" id="btn-export-ingredientes">Exportar Modelo</button><input type="file" id="import-ingredientes" class="import-input" accept=".xlsx, .xls"><label for="import-ingredientes" class="btn btn-primary">Importar Arquivo</label></div></div><h3>Editar Ingrediente</h3><form id="form-ingrediente"><input type="hidden" id="ingrediente-id"><div class="form-group"><label for="ingrediente-nome">Nome:</label><input type="text" id="ingrediente-nome" required></div><div class="form-group"><label for="ingrediente-unidade">Unidade (kg, un, lt):</label><input type="text" id="ingrediente-unidade"></div><div class="form-group"><label for="ingrediente-preco">Preço Unitário (R$):</label><input type="number" step="0.01" id="ingrediente-preco" required></div><div class="form-actions"><button type="submit" class="btn btn-primary">Salvar</button><button type="button" id="btn-limpar-ingrediente" class="btn">Limpar</button><button type="button" id="btn-excluir-ingrediente" class="btn btn-danger">Excluir</button></div></form></div>
+            <div class="table-container">
+                <table>
+                    <caption>Ingredientes Cadastrados</caption>
+                    <thead><tr><th>ID</th><th>Nome</th><th>Unidade</th><th>Preço</th></tr></thead>
+                    <tbody id="tabela-ingredientes-body"><tr><td colspan="4">Carregando...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-receitas" class="tab-content">
+            <div class="form-container"><div class="import-export-container"><h4>Importar / Exportar Receitas</h4><p style="font-size: 0.9em; color: var(--text-dark); margin-bottom: 10px;">Define quais ingredientes formam cada produto. A importação <strong>substituirá</strong> as receitas existentes dos produtos na planilha.</p><div class="actions"><button class="btn" id="btn-export-receitas">Exportar Modelo</button><input type="file" id="import-receitas" class="import-input" accept=".xlsx, .xls"><label for="import-receitas" class="btn btn-primary">Importar Arquivo</label></div></div><div class="receita-controls-wrapper"><h3>Controles da Receita</h3><div class="form-group"><label for="receita-produto-select">Selecione o Produto:</label><div class="select-wrapper"><select id="receita-produto-select"><option value="">-- Escolha um produto --</option></select></div></div><hr><form id="form-receita"><input type="hidden" id="receita-item-id"><div class="form-group"><label for="receita-ingrediente-select">Adicionar / Editar Ingrediente:</label><div class="select-wrapper"><select id="receita-ingrediente-select" required></select></div></div><div class="form-group"><label for="receita-quantidade">Quantidade:</label><input type="number" step="0.000001" id="receita-quantidade" required placeholder="Ex: 0.1 (para 100g)"></div><div class="form-actions"><button type="button" id="btn-adicionar-receita" class="btn">Adicionar</button><button type="submit" class="btn btn-primary">Salvar Qtd.</button><button type="button" id="btn-remover-receita" class="btn btn-danger">Remover</button></div></form><div class="receita-finalizar"><button id="btn-recalcular-custo" class="btn btn-primary">Recalcular e Salvar Custo</button></div></div></div>
+            <div class="table-container">
+                <table>
+                    <caption>
+                        <div class="table-header-with-action">
+                            <h3>Ingredientes da Receita</h3>
+                            <button id="btn-ajuda-receita" class="btn-ajuda" title="Como preencher a receita?">?</button>
+                        </div>
+                        <div class="receita-custo-total">Custo Total: <strong id="receita-custo-display">R$ 0.00</strong></div>
+                    </caption>
+                    <thead><tr><th>Ingrediente</th><th>Qtd.</th><th>Custo Parcial</th></tr></thead>
+                    <tbody id="tabela-receita-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-estoque" class="tab-content">
+            <div class="stock-control-container">
+                <div class="table-container stock-table">
+                    <table>
+                        <caption>
+                            Ajuste Rápido de Estoque
+                            <span class="caption-subtitle">Insira a quantidade a ser adicionada (ex: 24) ou removida (ex: -1) do estoque atual.</span>
+                        </caption>
+                        <thead><tr><th>Produto</th><th class="col-center">Estoque Atual</th><th class="col-ajuste">Ajuste (+/-)</th><th class="col-motivo">Motivo (Opcional)</th></tr></thead>
+                        <tbody id="tabela-estoque-body"></tbody>
+                    </table>
+                </div>
+                <div class="form-actions"><button id="btn-salvar-estoque" class="btn btn-primary">Salvar Alterações no Estoque</button></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================== -->
+    <!-- ===== MODAL DE AJUDA COM TEXTO MELHORADO ===== -->
+    <!-- ============================================== -->
+    <div id="modal-ajuda-receita" class="modal-overlay">
+        <div class="modal-content">
+            <button id="modal-ajuda-fechar" class="modal-close-btn">&times;</button>
+            <h3>Como Gerenciar uma Receita</h3>
+            <div class="help-content">
+                <p>Para que o sistema calcule o <strong>custo final</strong> de um produto, você precisa informar quais <strong>ingredientes</strong> e em que <strong>quantidade</strong> ele é feito. O sistema então soma o custo de cada item para chegar ao total.</p>
+                
+                <h4>O Ponto Principal: A Quantidade Correta</h4>
+                <p>O campo <strong>"Quantidade"</strong> é o mais importante. O valor que você insere deve ser compatível com a <strong>"Unidade de Medida"</strong> cadastrada para o ingrediente na aba "Ingredientes".</p>
+                <ul>
+                    <li>Se o ingrediente "Mussarela" tem o preço por <code>kg</code>, a quantidade na receita deve ser uma fração de 1kg. <br>Para usar <strong>100g</strong> de mussarela, você deve preencher a quantidade como <code>0.1</code>.</li>
+                    <li>Se o ingrediente "Pão Francês" tem o preço por <code>un</code> (unidade), a quantidade na receita deve ser o número de unidades.<br>Para usar <strong>1 pão</strong>, você preenche <code>1</code>.</li>
+                    <li>Se o ingrediente "Óleo" tem o preço por <code>lt</code> (litro), a quantidade na receita deve ser uma fração de 1 litro.<br>Para usar <strong>50ml</strong> de óleo, você preenche <code>0.05</code>.</li>
+                </ul>
+
+                <h4>Passo a passo:</h4>
+                <ol>
+                    <li><strong>Selecione o Produto:</strong> No painel à esquerda, escolha o produto que deseja montar (ex: "Lanche de Pernil").</li>
+                    <li><strong>Adicione um Ingrediente:</strong>
+                        <ul>
+                            <li>Selecione um item da lista (ex: "Pão Francês").</li>
+                            <li>Insira a quantidade correta, como explicado acima.</li>
+                            <li>Clique em <strong>"Adicionar"</strong>. O ingrediente aparecerá na tabela da direita com seu custo parcial já calculado.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Edite ou Remova:</strong> Para alterar a quantidade, clique no ingrediente na tabela da direita. Os dados dele carregarão à esquerda. Altere a quantidade e clique em <strong>"Salvar Qtd."</strong>. Para apagar, selecione o item e clique em <strong>"Remover"</strong>.</li>
+                    <li><strong>Salve o Custo Final:</strong> Após adicionar todos os ingredientes da receita, clique no botão <strong>"Recalcular e Salvar Custo"</strong>. O sistema irá somar tudo e salvar o valor final no cadastro do produto.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script src="global.js"></script>
+    <script src="gestao.js"></script>
+</body>
+</html>

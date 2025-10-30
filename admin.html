@@ -1,0 +1,123 @@
+<!-- frontend/admin.html - VERSÃO COM NOTIFICAÇÕES E MODAL CENTRALIZADO -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <script src="auth.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Festa da Familia</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+
+    <!-- Biblioteca para notificações modernas (Toastify) -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-left">
+            <button id="menu-toggle" class="menu-btn">☰</button>
+            <h1 class="page-title">Painel do Administrador</h1>
+        </div>
+        <div class="header-right">
+            <span id="welcome-message"></span>
+            <button id="btn-logout" class="btn">Sair</button>
+        </div>
+    </header>
+
+    <nav id="side-menu" class="side-menu">
+        <a href="#" id="menu-link-pdv">Ir para Vendas (PDV)</a>
+        <a href="#" id="menu-link-gestao">Gestão de Produtos</a>
+        <hr>
+        <a href="#" id="menu-link-perfil">Alterar Senha</a>
+    </nav>
+
+    <main class="container">
+        <div class="tabs">
+            <button class="tab-link active" data-tab="tab-dashboard">Dashboard</button>
+            <button class="tab-link" data-tab="tab-usuarios">Usuários</button>
+            <button class="tab-link" data-tab="tab-relatorios">Relatórios</button>
+            <button class="tab-link" data-tab="tab-evento">Controle do Evento</button>
+        </div>
+        
+        <div id="tab-dashboard" class="tab-content active">
+            <div class="chart-container">
+                <h3>Vendas por Intervalo (15 min)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="vendasPorHoraChart"></canvas>
+                </div>
+            </div>
+             <div class="chart-container">
+                <h3>Top 5 Produtos Mais Vendidos</h3>
+                <div class="chart-wrapper">
+                    <canvas id="topProdutosChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-usuarios" class="tab-content">
+            <div class="form-container">
+                <h3>Editar / Adicionar Usuário</h3>
+                <form id="form-usuario">
+                    <input type="hidden" id="usuario-id">
+                    <div class="form-group"><label for="usuario-nome">Usuário:</label><input type="text" id="usuario-nome" required></div>
+                    <div class="form-group"><label for="usuario-senha">Senha (obrigatório para novos):</label><input type="password" id="usuario-senha"></div>
+                    <div class="form-group">
+                        <label for="usuario-cargo">Cargo:</label>
+                        <div class="select-wrapper">
+                            <select id="usuario-cargo" required>
+                                <option value="vendedor">Vendedor</option>
+                                <option value="lider">Líder</option>
+                                <!-- Apenas gestores podem criar outros gestores, então a opção não é mostrada aqui -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Salvar</button>
+                        <button type="button" id="btn-limpar-form-usuario" class="btn">Limpar</button>
+                    </div>
+                </form>
+                 <p id="usuario-error-message" class="error-message"></p>
+            </div>
+            <div class="table-container">
+                <h3>Usuários Cadastrados</h3>
+                <table>
+                    <thead><tr><th>ID</th><th>Usuário</th><th>Cargo</th><th>Ações</th></tr></thead>
+                    <tbody id="tabela-usuarios-body"><tr><td colspan="4">Carregando...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-relatorios" class="tab-content">
+            <div class="generic-container">
+                <h3>Exportar Relatório Final de Vendas</h3>
+                <p>Baixe o relatório consolidado do evento em formato Excel para análises financeiras ou em PDF para arquivamento e impressão.</p>
+                <div class="report-actions">
+                    <button id="btn-download-excel" class="btn btn-primary">Baixar Relatório em Excel (.xlsx)</button>
+                    <button id="btn-download-pdf" class="btn">Baixar Relatório em PDF (.pdf)</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-evento" class="tab-content">
+            <div class="generic-container">
+                <h3>Controle do Evento</h3>
+                <div class="status-display">Status Atual: <strong id="evento-status-display">CARREGANDO...</strong></div>
+                <h4>Iniciar Evento</h4>
+                <p>Esta ação irá <strong>ZERAR TODAS AS VENDAS</strong> e <strong>RESTAURAR OS ESTOQUES</strong> para seus valores iniciais, permitindo que novas vendas sejam feitas.</p>
+                <button id="btn-iniciar-evento" class="btn btn-danger">INICIAR EVENTO</button>
+                <h4 style="margin-top: 20px;">Finalizar Evento</h4>
+                <p>Esta ação irá mudar o status do evento para "finalizado", <strong>BLOQUEANDO</strong> todas as futuras vendas. Use esta opção apenas quando o evento tiver acabado completamente.</p>
+                <button id="btn-finalizar-evento" class="btn">FINALIZAR EVENTO</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- O modal de perfil foi removido daqui e será criado pelo global.js -->
+
+    <script src="global.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

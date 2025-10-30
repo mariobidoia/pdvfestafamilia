@@ -1,0 +1,96 @@
+<!-- frontend/login.html - VERSÃO FINAL CORRIGIDA -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Festa da Familia</title>
+    <!-- Usa o arquivo de estilo principal para consistência -->
+    <link rel="stylesheet" href="./style.css"> 
+    <style>
+        /* Estilos específicos para a página de login */
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden; /* Garante que não haja barras de rolagem */
+        }
+        .login-container {
+            width: 380px;
+            background-color: var(--surface-dark);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-dark);
+        }
+        .login-container h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-dark);
+            padding-bottom: 15px;
+        }
+        /* Aplica os estilos padrão de formulário aos elementos de login */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-dark);
+            color: var(--text-light);
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+        .form-actions {
+            margin-top: 25px;
+        }
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+        }
+        .error-message {
+            color: var(--danger-red);
+            margin-top: 15px;
+            text-align: center;
+            min-height: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h3>Festa da Familia</h3>
+        <form id="form-login">
+            <div class="form-group">
+                <label for="username">Usuário:</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Senha:</label>
+                <input type="password" id="password" required>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Entrar</button>
+            </div>
+        </form>
+        <p id="error-message" class="error-message"></p>
+    </div>
+   <!-- CORRETO (remove o "frontend/" do caminho) -->
+<!-- <script type="module" src="firebase-init.js"></script>
+<script type="module" src="login.js"></script> -->
+<script src="login.js"></script>
+    <!-- auth.js é importante para redirecionar se já estiver logado -->
+    <script src="auth.js"></script>
+</body>
+</html>

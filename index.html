@@ -1,0 +1,88 @@
+<!-- frontend/index.html - VERSÃO COM BARRA DE BUSCA -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <script src="auth.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDV - Festa da Familia</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-left">
+            <button id="menu-toggle" class="menu-btn">☰</button>
+            <h1 class="page-title">Vendas</h1>
+        </div>
+        <div class="header-right">
+            <span id="welcome-message"></span>
+            <button id="btn-logout" class="btn">Sair</button>
+        </div>
+    </header>
+
+    <nav id="side-menu" class="side-menu">
+        <a href="#" id="menu-link-gestao">Gestão de Produtos</a>
+        <a href="#" id="menu-link-admin">Painel do Administrador</a>
+        <hr>
+        <a href="#" id="menu-link-perfil">Alterar Senha</a>
+    </nav>
+
+    <main class="app-container">
+        <div class="produtos-container">
+            <!-- CABEÇALHO ATUALIZADO COM O CAMPO DE BUSCA -->
+            <div class="produtos-header">
+                <h3>Produtos Disponíveis</h3>
+                <input type="search" id="search-produtos" placeholder="Buscar produto...">
+            </div>
+            <div id="lista-produtos" class="produtos-grid">
+                <p>Carregando produtos...</p>
+            </div>
+        </div>
+        <div class="pedido-container">
+            <div class="pedido-header"><h3>Pedido Atual</h3></div>
+            <div class="pedido-itens-tabela">
+                <table>
+                    <thead><tr><th>Qtd.</th><th>Produto</th><th class="col-subtotal">Subtotal</th></tr></thead>
+                    <tbody id="pedido-tbody"></tbody>
+                </table>
+            </div>
+            <div class="pedido-vazio-mensagem" id="pedido-vazio-msg"><p>Seu pedido está vazio.</p></div>
+            <div class="resumo-pedido">
+                <div class="total-display">
+                    <span class="total-label">Total:</span>
+                    <span class="total-valor" id="total-pedido">R$ 0.00</span>
+                </div>
+                <div class="acoes-principais">
+                    <button id="btn-concluir" class="btn btn-concluir">Concluir Venda</button>
+                    <button id="btn-cancelar" class="btn btn-cancelar">Cancelar Pedido</button>
+                </div>
+                <button id="btn-calcular-troco" class="btn btn-secondary">Calcular Troco</button>
+            </div>
+        </div>
+    </main>
+    
+    <div id="modal-troco" class="modal-overlay">
+        <div class="modal-content">
+            <button id="modal-troco-fechar" class="modal-close-btn">&times;</button>
+            <h3>Calculadora de Troco</h3>
+            <form id="form-troco">
+                <div class="form-group">
+                    <label for="valor-recebido">Valor Recebido (R$):</label>
+                    <input type="number" id="valor-recebido" step="0.01" placeholder="Ex: 50.00" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Calcular</button>
+                </div>
+            </form>
+            <div id="resultado-troco" class="troco-resultado"></div>
+        </div>
+    </div>
+    
+    <script src="global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
