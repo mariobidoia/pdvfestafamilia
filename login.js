@@ -9,7 +9,7 @@
 // } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
 // Define a URL da sua API (ajuste se for diferente)
-const API_URL = 'eventosfestas.azurewebsites.net';
+const API_URL = 'https://eventosfestas.azurewebsites.net';
     //const API_URL = 'https://localhost:7060';
 
 document.getElementById('form-login').addEventListener('submit', async (e) => {

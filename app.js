@@ -1,7 +1,7 @@
 // frontend/app.js - VERSÃO COM LÓGICA DE BUSCA
 
 document.addEventListener('DOMContentLoaded', () => {
-    const API_URL = 'eventosfestas.azurewebsites.net';
+    const API_URL = 'https://eventosfestas.azurewebsites.net';
     //const API_URL = 'https://localhost:7060';
     const token = localStorage.getItem('authToken');
 

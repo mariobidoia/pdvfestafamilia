@@ -22,7 +22,7 @@ function showToast(message, type = 'success') {
 
 
 document.addEventListener('DOMContentLoaded', () => {
-    const API_URL = 'eventosfestas.azurewebsites.net';
+    const API_URL = 'https://eventosfestas.azurewebsites.net';
     //const API_URL = 'https://localhost:7060';
     const token = localStorage.getItem('authToken');
     const userData = JSON.parse(localStorage.getItem('userData'));
